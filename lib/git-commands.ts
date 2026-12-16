@@ -31,29 +31,56 @@ export const GIT_GROUPS: GitGroup[] = [
     ],
   },
   {
-    id: "inspect",
-    title: "Inspect",
-    note: "Look before you change anything. These commands do not edit files.",
+    id: "open-cmd",
+    title: "Open cmd",
+    note: "Open Command Prompt (cmd), then run these one by one to download the project to your Desktop and open it in Cursor.",
     commands: [
       {
-        command: "git status",
-        purpose: "Shows the branch you are on, and which files are new, changed, or staged.",
+        command: "cd %USERPROFILE%\\Desktop",
+        purpose: "Moves into your Desktop folder.",
       },
       {
-        command: "git diff",
-        purpose: "Shows unstaged edits, line by line.",
+        command: "git clone https://github.com/umarahmad999/Iqra-University-Workshop.git",
+        purpose: "Downloads a copy of the workshop repository.",
       },
       {
-        command: "git diff --staged",
-        purpose: "Shows what will go into the next commit.",
+        command: "cd Iqra-University-Workshop",
+        purpose: "Moves into the project folder you just cloned.",
       },
       {
-        command: "git log --oneline -15",
-        purpose: "Shows the last 15 commits on this branch, one per line.",
+        command: "cursor .",
+        purpose: "Opens the project folder in the Cursor editor.",
+      },
+    ],
+  },
+  {
+    id: "workshop",
+    title: "This workshop",
+    note: "The exact sequence for a card. Replace <username> with your GitHub username in lowercase. One new file. Do not edit anyone else's.",
+    commands: [
+      {
+        command: "git switch -c add-<username>",
+        purpose: "Starts a branch named for your card.",
       },
       {
-        command: "git remote -v",
-        purpose: "Shows the GitHub URLs this folder pushes to and pulls from.",
+        command: "npm install",
+        purpose: "Installs the project once, so the validate script can run.",
+      },
+      {
+        command: "npm run validate",
+        purpose: "Checks every card file against the schema before you commit.",
+      },
+      {
+        command: "git add participants/2026-nov/<username>.md",
+        purpose: "Stages only your new file.",
+      },
+      {
+        command: 'git commit -m "add: Your Name to the workshop wall"',
+        purpose: "Saves the card. Use your real name in the message.",
+      },
+      {
+        command: "git push -u origin HEAD",
+        purpose: "Publishes the branch. Open a pull request to main on GitHub after this.",
       },
     ],
   },
@@ -119,33 +146,29 @@ export const GIT_GROUPS: GitGroup[] = [
     ],
   },
   {
-    id: "workshop",
-    title: "This workshop",
-    note: "The exact sequence for a card. Replace <username> with your GitHub username in lowercase. One new file. Do not edit anyone else's.",
+    id: "inspect",
+    title: "Inspect",
+    note: "Look before you change anything. These commands do not edit files.",
     commands: [
       {
-        command: "git switch -c add-<username>",
-        purpose: "Starts a branch named for your card.",
+        command: "git status",
+        purpose: "Shows the branch you are on, and which files are new, changed, or staged.",
       },
       {
-        command: "npm install",
-        purpose: "Installs the project once, so the validate script can run.",
+        command: "git diff",
+        purpose: "Shows unstaged edits, line by line.",
       },
       {
-        command: "npm run validate",
-        purpose: "Checks every card file against the schema before you commit.",
+        command: "git diff --staged",
+        purpose: "Shows what will go into the next commit.",
       },
       {
-        command: "git add participants/2026-nov/<username>.md",
-        purpose: "Stages only your new file.",
+        command: "git log --oneline -15",
+        purpose: "Shows the last 15 commits on this branch, one per line.",
       },
       {
-        command: 'git commit -m "add: Your Name to the workshop wall"',
-        purpose: "Saves the card. Use your real name in the message.",
-      },
-      {
-        command: "git push -u origin HEAD",
-        purpose: "Publishes the branch. Open a pull request to main on GitHub after this.",
+        command: "git remote -v",
+        purpose: "Shows the GitHub URLs this folder pushes to and pulls from.",
       },
     ],
   },
